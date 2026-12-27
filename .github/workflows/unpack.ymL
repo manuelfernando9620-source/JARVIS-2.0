@@ -1,9 +1,10 @@
 name: Extract JARVIS project
 
 on:
+  workflow_dispatch:
   push:
     paths:
-      - 'JARVIS_AI_con_icono.zip'
+      - '.github/workflows/JARVIS_AI_con_icono.zip'
 
 permissions:
   contents: write
@@ -18,13 +19,14 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -o JARVIS_AI_con_icono.zip -d .
-          rm JARVIS_AI_con_icono.zip
+          ZIP_PATH=".github/workflows/JARVIS_AI_con_icono.zip"
+          unzip -o "$ZIP_PATH" -d .
+          rm -f "$ZIP_PATH"
 
       - name: Save project files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Add JARVIS project files"
+          git diff --cached --quiet || git commit -m "Extract JARVIS project files"
           git push
